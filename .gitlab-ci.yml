@@ -1,0 +1,50 @@
+include:
+  - project: shared/template
+    file:
+      - gitlab-ci-new.yaml
+      - rules.yaml
+
+stages:
+  - gitleaks
+  - scan
+  - build
+  - deploy
+
+gitleaks:
+  extends:
+    - .rule_build_tag
+    - .gitleaks
+  stage: gitleaks
+  tags:
+    - k8s-dev
+
+sonarqube_scan:
+  extends:
+    - .rule_build_tag
+    - .sonarqube_scan
+  allow_failure: false
+  stage: scan
+  tags:
+    - k8s-dev
+
+build:
+  extends:
+    - .build
+    - .rule_build_tag
+  stage: build
+  tags:
+    - k8s-dev
+
+# Ambiente de staging
+deploy_stg:
+  extends: .deploy_stg
+  stage: deploy
+  tags:
+    - k8s-hmg
+
+# Ambiente de produção
+deploy_prd:
+  extends: .deploy_prd
+  stage: deploy
+  tags:
+    - k8s-prd

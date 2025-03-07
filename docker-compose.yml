@@ -1,0 +1,34 @@
+version: "3"
+services:
+  db:
+    image: postgres
+    volumes:
+      - ./create_schema.sql:/docker-entrypoint-initdb.d/create_schema.sql
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: premio_artesanal_queijo
+    ports:
+      - "5432:5432"
+    networks:
+      - backend
+    env_file:
+      - .env
+  web:
+    build: .
+    restart: always
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    environment:
+      - .env
+    volumes:
+      - .:/app
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge

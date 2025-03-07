@@ -1,0 +1,216 @@
+async function loadStates() {
+  const response = await fetch(
+    "https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome"
+  );
+  const states = await response.json();
+
+  const stateSelect = document.getElementById("estado");
+  stateSelect.innerHTML = '<option value="">Selecione um Estado</option>';
+  states.forEach((estado) => {
+    stateSelect.innerHTML += `<option value="${estado.sigla}">${estado.nome}</option>`;
+  });
+}
+
+async function loadCities(stateAcronym) {
+  if (!stateAcronym) {
+    document.getElementById("cidade").innerHTML =
+      '<option value="">Selecione uma Cidade</option>';
+    return;
+  }
+
+  const response = await fetch(
+    `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${stateAcronym}/municipios`
+  );
+  const cities = await response.json();
+
+  const citiesSelect = document.getElementById("municipio");
+  citiesSelect.innerHTML = '<option value="">Selecione uma Cidade</option>';
+  cities.forEach((cidade) => {
+    citiesSelect.innerHTML += `<option value="${cidade.nome}">${cidade.nome}</option>`;
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  loadStates();
+});
+
+const handlePhone = (event) => {
+  let input = event.target;
+  input.value = phoneMask(input.value);
+};
+
+const phoneMask = (value) => {
+  if (!value) return "";
+  value = value.replace(/\D/g, "");
+  value = value.replace(/(\d{2})(\d)/, "($1) $2");
+  value = value.replace(/(\d)(\d{4})$/, "$1-$2");
+  return value;
+};
+
+const handleCep = (event) => {
+  let input = event.target;
+  input.value = cepMask(input.value);
+};
+
+const cepMask = (value) => {
+  if (!value) return "";
+  value = value.replace(/\D/g, "");
+  value = value.replace(/(\d{5})(\d{3})/, "$1-$2");
+  return value;
+};
+
+const handleCpfCnpj = (event) => {
+  let input = event.target;
+  input.value = cpfCnpjMask(input.value);
+};
+
+const cpfCnpjMask = (value) => {
+  if (!value) return "";
+  value = value.replace(/\D/g, "");
+  if (value.length <= 11) {
+    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+    value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+  } else {
+    value = value.replace(/(\d{2})(\d)/, "$1.$2");
+    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+    value = value.replace(/(\d{3})(\d)/, "$1/$2");
+    value = value.replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+  }
+  return value;
+};
+
+async function checkCpfCnpj() {
+  let cpfCnpj = document.getElementById("cpf_cnpj").value;
+ 
+  if (!cpfCnpj) return;
+
+  try {
+    const response = await fetch(`/check-cpf-cnpj?cpf_cnpj=${cpfCnpj}`);
+    const { data } = await response.json();
+    if (data) {
+      if (!data.confirmacao) {
+        Swal.fire({
+          title: 'Confirmação de Inscrição',
+          text: 'Você já está inscrito, mas ainda não confirmou sua inscrição. Por favor, verificar link de confirmação enviado por e-mail.',
+          icon: 'warning',
+        })
+        return;
+      }
+
+      if (data.num_categorias >= 3) {
+        // Redirecionar para a tela de confirmação de inscrição
+        window.location.href = `/confirmacao/${data.id}`;
+        return;
+      }
+      const userInfoContainer = document.getElementById('user-info-container');
+      userInfoContainer.innerHTML = `
+      <div class="user-info">
+        <class="form-group">
+          <p><strong>Nome:</strong> ${data.nome}</p>
+          <p><strong>CPF/CNPJ:</strong> ${data.cpf_cnpj}</p>
+          <p><strong>E-mail:</strong> ${data.email}</p>
+          <p><strong>Nome da Agroindústria:</strong> ${data.nome_agroindustria}</p>
+          <p><strong>Endereço da Agroindústria:</strong> ${data.endereco_agroindustria}</p>
+        </div>
+      </div>
+      `;
+
+      const categoriesSelect = document.getElementById('nova_categoria_inscricao');
+      const categorias = data.categorias;
+    
+      for (let i = categoriesSelect.options.length - 1; i >= 0; i--) {
+        if (categorias.some(categoria => categoria.categoria_inscricao === categoriesSelect.options[i].value)) {
+          categoriesSelect.remove(i);
+        }
+      }
+
+      document.getElementById('inscricaoForm').style.display = 'none';
+      document.getElementById('inscricao_id').value = data.id;
+      document.getElementById('categoriaForm').style.display = 'block';
+    }
+  } catch (error) {
+    console.error("Erro ao verificar CPF/CNPJ:", error);
+  }
+}
+
+document.getElementById("inscricaoForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  var form = this;
+  fetch(form.action, {
+    method: form.method,
+    body: new FormData(form),
+  })
+    .then(function (response) {
+      if (response.status === 200) {
+        Swal.fire({
+          icon: "success",
+          title: "Inscrição realizada!",
+          text: 'Foi enviado um link de confirmação para o e-mail fornecido.',
+        }).then(function () {
+          location.reload();
+        });
+      } else if (response.status === 400) {
+        Swal.fire({
+          icon: "warning",
+          title: "Email já cadastrado.",
+        });
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Erro ao enviar formulário. Tente novamente mais tarde.",
+        });
+      }
+    })
+    .catch(function (error) {
+      console.error(error);
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Erro ao enviar formulário. Tente novamente mais tarde.",
+      });
+    });
+});
+
+document.getElementById("categoriaForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  
+  var form = this;
+  var test = new FormData(form)
+  console.log(test)
+  fetch(form.action, {
+    method: form.method,
+    body: new FormData(form),
+  })
+    .then(function (response) {
+      if (response.status === 200) {
+        Swal.fire({
+          icon: "success",
+          title: "Nova categoria adicionada!",
+        }).then(function () {
+          location.reload();
+        });
+      } else if (response.status === 400) {
+        Swal.fire({
+          icon: "warning",
+          title: "Email já cadastrado.",
+        });
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Erro ao enviar formulário. Tente novamente mais tarde.",
+        });
+      }
+    })
+    .catch(function (error) {
+      console.error(error);
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Erro ao enviar formulário. Tente novamente mais tarde.",
+      });
+    });
+});

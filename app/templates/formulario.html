@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ficha Inscrição</title>
+    <link rel="icon" href="../static/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <form
+        action="/inscricao"
+        method="post"
+        enctype="multipart/form-data"
+        id="inscricaoForm"
+      >
+        <div class="logo-container">
+          <img src="static/header.png" alt="Logo Esquerda" class="logo-left" />
+        </div>
+        <div class="title-block">
+          <h2><i class="fas fa-user"></i> Informações do Participante</h2>
+        </div>
+        <div class="personal-info-form">
+          <div class="form-group">
+            <label for="cpf/cnpj">CPF/CNPJ*</label>
+            <input
+              type="text"
+              id="cpf_cnpj"
+              name="cpf_cnpj"
+              maxlength="18"
+              required
+              onkeyup="handleCpfCnpj(event)"
+              onblur="checkCpfCnpj()"
+            />
+          </div>
+          <div class="form-group">
+            <label for="nir_cnpj_rural"
+              >Número do Cadastro de Produtor Rural ou CNPJ Rural</label
+            >
+            <input
+              type="text"
+              id="nir_cnpj_rural"
+              name="nir_cnpj_rural"
+              maxlength="120"
+            />
+          </div>
+          <div class="form-group">
+            <label for="nome">Nome completo do(a) produtor(a) do queijo*</label>
+            <input type="text" id="nome" name="nome" maxlength="120" required />
+          </div>
+          <div class="flex-row">
+            <div class="form-group">
+              <label for="telefone">Telefone*</label>
+              <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                maxlength="15"
+                minlength="15"
+                required
+                onkeyup="handlePhone(event)"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email*">E-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                maxlength="150"
+                required
+              />
+            </div>
+          </div>
+          <div class="flex-row">
+            <div class="form-group">
+              <label for="cep">CEP</label>
+              <input
+                type="tel"
+                id="cep"
+                name="cep"
+                maxlength="9"
+                minlength="8"
+                placeholder="00000-000"
+                onkeyup="handleCep(event)"
+              />
+            </div>
+            <div class="form-group">
+              <label for="estado">Estado</label>
+              <select
+                id="estado"
+                name="estado"
+                onchange="loadCities(this.value)"
+              ></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="municipio">Município</label>
+            <select id="municipio" name="municipio" required></select>
+          </div>
+          <div class="flex-row">
+            <div class="form-group">
+              <label for="nome_agroindustria">Nome da Agroindústria</label>
+              <input
+                type="text"
+                id="nome_agroindustria"
+                name="nome_agroindustria"
+                maxlength="120"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="endereco_agroindustria"
+                >Endereço da Agroindústria</label
+              >
+              <input
+                type="text"
+                id="endereco_agroindustria"
+                name="endereco_agroindustria"
+                maxlength="120"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="categoria_inscricao">Categoria inscrita</label>
+          <select
+            id="categoria_inscricao"
+            name="categoria_inscricao"
+            value="categoria_inscricao"
+          >
+            <option value="" selected>Selecionar</option>
+            <option value="queijo-artesanal-tradicional">
+              Queijo Artesanal Tradicional de 30 à 180 dias de maturação
+            </option>
+            <option value="queijo-artesanal-tratamento-termico">
+              Queijo Artesanal com tratamento térmico
+            </option>
+            <option value="queijo-artesanal-adicoes">
+              Queijo Artesanal com adições/ aromatizantes / condimentos
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="nome_produto">Nome/marca do produto</label>
+          <input
+            type="text"
+            id="nome_produto"
+            name="nome_produto"
+            maxlength="120"
+          />
+        </div>
+        <div class="form-group">
+          <label for="num_servico_inspecao"
+            >Número do serviço de inspeção do produto</label
+          >
+          <input
+            type="text"
+            id="num_servico_inspecao"
+            name="num_servico_inspecao"
+            maxlength="120"
+          />
+        </div>
+        <div class="form-group">
+          <label for="lote">Lote</label>
+          <input type="text" id="lote" name="lote" maxlength="15" />
+        </div>
+
+        <div class="form-group">
+          <label for="capacidade_produtiva_anual"
+            >Capacidade produtiva anual</label
+          >
+          <input
+            type="text"
+            id="capacidade_produtiva_anual"
+            name="capacidade_produtiva_anual"
+            maxlength="120"
+          />
+        </div>
+        <div class="form-group">
+          <label for="producao_queijo_anual"
+            >Quantidade de queijo produzido anualmente</label
+          >
+          <input
+            type="text"
+            id="producao_queijo_anual"
+            name="producao_queijo_anual"
+            maxlength="120"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="quantidade_amostras">Quantidade de amostras</label>
+          <input
+            type="text"
+            id="quantidade_amostras"
+            name="quantidade_amostras"
+            maxlength="120"
+          />
+        </div>
+        <div class="form-group">
+          <label for="quantidade_gramas_embalagem"
+            >Quantidade em gramas por embalagem</label
+          >
+          <input
+            type="text"
+            id="quantidade_gramas_embalagem"
+            name="quantidade_gramas_embalagem"
+            maxlength="120"
+          />
+        </div>
+        <div class="flex-row">
+          <div class="form-group">
+            <label for="data_fabricacao_amostra"
+              >Data de fabricação da amostra</label
+            >
+            <input
+              type="date"
+              id="data_fabricacao_amostra"
+              name="data_fabricacao_amostra"
+            />
+          </div>
+          <div class="form-group">
+            <label for="validade_amostra">Validade da amostra</label>
+            <input type="date" id="validade_amostra" name="validade_amostra" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fonte_informacao"
+            >Como você recebeu informações sobre o PRÊMIO CNA BRASIL ARTESANAL
+            2025 – QUEIJO?</label
+          >
+          <select id="fonte_informacao" name="fonte_informacao">
+            <option value="" selected>Selecionar</option>
+            <option value="Mídias Sociais">
+              Mídias Sociais (Facebook, Instagram, Twitter, Youtube, etc.)
+            </option>
+            <option value="Prestadora de serviços para o sistema">
+              E-mail-marketing
+            </option>
+            <option value="Empresária do seguimento agro">WhatsApp</option>
+            <option value="Ocupação não ligada ao agro">
+              Matéria/banner no site oficial da CNA/Senar
+            </option>
+            <option value="Ocupação não ligada ao agro">
+              Matéria/banner em sites de Federação ou Sindicato
+            </option>
+            <option value="Ocupação não ligada ao agro">Rádio</option>
+            <option value="Ocupação não ligada ao agro">
+              Indicação de outra pessoa
+            </option>
+            <option value="Ocupação não ligada ao agro">
+              Eventos do setor agropecuário (feiras, seminários, encontros)
+            </option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="submit" value="Enviar" />
+        </div>
+      </form>
+
+      <form
+        action="/adicionar-categoria"
+        method="post"
+        id="categoriaForm"
+        enctype="multipart/form-data"
+        style="display: none"
+      >
+        <div class="logo-container">
+          <img src="static/header.png" alt="Logo Esquerda" class="logo-left" />
+        </div>
+        <div class="title-block">
+          <h2><i class="fas fa-user"></i> Ficha de inscrição</h2>
+        </div>
+        <div id="user-info-container"></div>
+        <hr />
+        <input type="hidden" id="inscricao_id" name="inscricao_id" value="" />
+        <h3>Adicionar nova categoria</h3>
+        <div class="form-group">
+          <label for="categoria_inscricao">Categoria inscrita</label>
+          <select
+            id="nova_categoria_inscricao"
+            name="categoria_inscricao"
+            value="categoria_inscricao"
+            required
+          >
+            <option value="" selected>Selecionar</option>
+            <option value="queijo-artesanal-tradicional">
+              Queijo Artesanal Tradicional de 30 à 180 dias de maturação
+            </option>
+            <option value="queijo-artesanal-tratamento-termico">
+              Queijo Artesanal com tratamento térmico
+            </option>
+            <option value="queijo-artesanal-adicoes">
+              Queijo Artesanal com adições/ aromatizantes / condimentos
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="nome_produto">Nome/marca do produto</label>
+          <input
+            type="text"
+            id="nome_produto"
+            name="nome_produto"
+            maxlength="120"
+          />
+        </div>
+        <div class="form-group">
+          <label for="num_serviço_inspecao"
+            >Número do serviço de inspeção do produto</label
+          >
+          <input
+            type="text"
+            id="num_serviço_inspecao"
+            name="num_serviço_inspecao"
+            maxlength="120"
+          />
+        </div>
+        <div class="form-group">
+          <label for="lote">Lote</label>
+          <input type="text" id="lote" name="lote" maxlength="15" />
+        </div>
+
+        <div class="form-group">
+          <label for="capacidade_produtiva_anual"
+            >Capacidade produtiva anual</label
+          >
+          <input
+            type="text"
+            id="capacidade_produtiva_anual"
+            name="capacidade_produtiva_anual"
+            maxlength="120"
+          />
+        </div>
+        <div class="form-group">
+          <label for="producao_queijo_anual"
+            >Quantidade de queijo produzido anualmente</label
+          >
+          <input
+            type="text"
+            id="producao_queijo_anual"
+            name="producao_queijo_anual"
+            maxlength="120"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="quantidade_amostras">Quantidade de amostras</label>
+          <input
+            type="text"
+            id="quantidade_amostras"
+            name="quantidade_amostras"
+            maxlength="120"
+          />
+        </div>
+        <div class="form-group">
+          <label for="quantidade_gramas_embalagem"
+            >Quantidade em gramas por embalagem</label
+          >
+          <input
+            type="text"
+            id="quantidade_gramas_embalagem"
+            name="quantidade_gramas_embalagem"
+            maxlength="120"
+          />
+        </div>
+
+        <div class="flex-row">
+          <div class="form-group">
+            <label for="data_fabricacao_amostra"
+              >Data de fabricação da amostra</label
+            >
+            <input
+              type="date"
+              id="data_fabricacao_amostra"
+              name="data_fabricacao_amostra"
+            />
+          </div>
+          <div class="form-group">
+            <label for="validade_amostra">Validade da amostra</label>
+            <input type="date" id="validade_amostra" name="validade_amostra" />
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="submit" value="Adicionar Categoria" />
+        </div>
+      </form>
+    </div>
+    <script
+      type="text/javascript"
+      src="{{ url_for('static', filename='script.js') }}"
+      defer
+    ></script>
+  </body>
+</html>
