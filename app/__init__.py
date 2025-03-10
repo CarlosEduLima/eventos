@@ -66,16 +66,16 @@ class CategoriaInscricao(db.Model):
     __table_args__ = {'schema': 'premio-artesanal-queijo' }
     id = db.Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     inscricao_id = db.Column(UUID(as_uuid=True), db.ForeignKey('premio-artesanal-queijo.inscricao.id'), nullable=False)
-    nome_produto = db.Column(db.String(120))
-    num_servico_inspecao = db.Column(db.String(120))
-    lote = db.Column(db.String(120))
-    capacidade_produtiva_anual = db.Column(db.String(120))
-    quantidade_amostras = db.Column(db.String(120))
-    quantidade_gramas_embalagem = db.Column(db.String(120))
-    data_fabricacao_amostra = db.Column(db.String(120))
-    validade_amostra = db.Column(db.String(120))
-    producao_queijo_anual = db.Column(db.String(120))
-    categoria_inscricao = db.Column(db.String(120)) 
+    nome_produto = db.Column(db.String(120), nullable=True)
+    num_servico_inspecao = db.Column(db.String(120), nullable=True)
+    lote = db.Column(db.String(120), nullable=True)
+    capacidade_produtiva_anual = db.Column(db.String(120), nullable=True)
+    quantidade_amostras = db.Column(db.String(120), nullable=True)
+    quantidade_gramas_embalagem = db.Column(db.String(120), nullable=True)
+    data_fabricacao_amostra = db.Column(db.String(120), nullable=True)
+    validade_amostra = db.Column(db.String(120), nullable=True)
+    producao_queijo_anual = db.Column(db.String(120), nullable=True)
+    categoria_inscricao = db.Column(db.String(120), nullable=True) 
     inscricao = db.relationship('Inscricao', backref=db.backref('categorias', lazy=True))
 
     def to_dict(self):
@@ -180,7 +180,6 @@ def add_inscricao():
     
 @app.route("/adicionar-categoria", methods=["POST"])
 def add_categoria():
-    print(request.form)
     try:
         inscricao_id = request.form["inscricao_id"]
         nome_produto = request.form["nome_produto"]
