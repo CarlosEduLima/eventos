@@ -152,23 +152,23 @@ def add_inscricao():
 
         new_inscription.link_confirmacao = url_for('confirmacao', id_inscricao=str(new_inscription.id), _external=True)
         db.session.commit()
+        if categoria_inscricao:
+            new_inscription_category = CategoriaInscricao(
+                inscricao_id=new_inscription.id,
+                nome_produto=nome_produto,
+                num_servico_inspecao=num_servico_inspecao,
+                lote=lote,
+                capacidade_produtiva_anual=capacidade_produtiva_anual,
+                quantidade_amostras=quantidade_amostras,
+                quantidade_gramas_embalagem=quantidade_gramas_embalagem,
+                data_fabricacao_amostra=data_fabricacao_amostra,
+                validade_amostra=validade_amostra,
+                producao_queijo_anual=producao_queijo_anual,
+                categoria_inscricao=categoria_inscricao
+            )
 
-        new_inscription_category = CategoriaInscricao(
-            inscricao_id=new_inscription.id,
-            nome_produto=nome_produto,
-            num_servico_inspecao=num_servico_inspecao,
-            lote=lote,
-            capacidade_produtiva_anual=capacidade_produtiva_anual,
-            quantidade_amostras=quantidade_amostras,
-            quantidade_gramas_embalagem=quantidade_gramas_embalagem,
-            data_fabricacao_amostra=data_fabricacao_amostra,
-            validade_amostra=validade_amostra,
-            producao_queijo_anual=producao_queijo_anual,
-            categoria_inscricao=categoria_inscricao
-        )
-
-        db.session.add(new_inscription_category)
-        db.session.commit()
+            db.session.add(new_inscription_category)
+            db.session.commit()
         subject = "Confirmação de Inscrição"
         send_email(email, subject, 'email_template.html', nome=nome, link_confirmacao=new_inscription.link_confirmacao)
 
