@@ -19,10 +19,10 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
-""" app.config["MAIL_SERVER"] = "smtp.cna.org.br"
+app.config["MAIL_SERVER"] = "smtp.cna.org.br"
 app.config["MAIL_PORT"] = 587
-app.config["MAIL_DEFAULT_SENDER"] = "mulheresagroforum@cna.org.br"       
-mail = Mail(app) """
+app.config["MAIL_DEFAULT_SENDER"] = "premioartesalqueijo@cna.org.br"       
+mail = Mail(app)
 class Inscricao(db.Model):
     __tablename__ = 'inscricao'  
     __table_args__ = {'schema': 'premio-artesanal-queijo' }
@@ -102,10 +102,11 @@ def index():
   
     return render_template('formulario.html')
 
-""" def send_email(to_email, subject, html_content):
+def send_email(to_email, subject, template, **kwargs):
     with app.app_context():
+        html_content = render_template(template, **kwargs)
         msg = Message(subject, recipients=[to_email], html=html_content)
-        mail.send(msg) """
+        mail.send(msg)
 
 @app.route("/inscricao", methods=["POST"])
 def add_inscricao():
@@ -168,6 +169,8 @@ def add_inscricao():
 
         db.session.add(new_inscription_category)
         db.session.commit()
+        subject = "Confirmação de Inscrição"
+        send_email(email, subject, 'email_template.html', nome=nome, link_confirmacao=new_inscription.link_confirmacao)
 
         return redirect(url_for("index", success=True))
     except Exception as e:

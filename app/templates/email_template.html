@@ -1,4 +1,3 @@
-<!-- templates/email_template.html -->
 <!DOCTYPE html>
 <html lang="pt">
   <head>
@@ -29,6 +28,19 @@
       h2 {
         color: #5c4033; /* Tons escuros de marrom para h1 e h2 */
       }
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 16px;
+        color: #ffffff;
+        background-color: #5c4033; /* Cor de fundo do botão */
+        text-decoration: none;
+        border-radius: 5px;
+        text-align: center;
+      }
+      .btn:hover {
+        background-color: #4a3329; /* Cor de fundo do botão ao passar o mouse */
+      }
       .footer {
         display: flex;
         align-items: center;
@@ -54,7 +66,7 @@
     <div class="container">
       <img
         class="header-img"
-        src="https://i.imgur.com/NjoN9ez.png"
+        src="https://i.imgur.com/jucNp3x.png"
         alt="Logo da Empresa"
       />
       <h1>Confirmação de Inscrição</h1>
@@ -63,6 +75,12 @@
         Agradecemos sua inscrição para o
         <strong>Prêmio Brasil Artesanaç - Queijo</strong>.
       </p>
+      <p>Para confirmar sua inscrição, por favor clique no link abaixo:</p>
+      <br />
+      <p>
+        <a href="{{ link_confirmacao }}" class="btn">Confirmar Inscrição</a>
+      </p>
+      <br />
       <p>
         Para mais informações acesse
         <a
@@ -70,20 +88,8 @@
           >aqui.</a
         >
       </p>
-      <p>
-        Lembramos que será necessário realizar a identificação na recepção do
-        local. Encorajamos todos os participantes a chegarem com antecedência
-        para facilitar o processo de entrada.
-      </p>
-      <p>Atenciosamente,</p>
-      <p>
-        Sistema CNA / SENAR / Instituto CNA<br />
-        SGAN Quadra 601, Módulo K - Ed. Antônio Ernesto de Salvo<br />
-        Brasília - Distrito Federal<br />
-        CEP: 70830-903<br />
-        Telefone: (61) 2109-1400<br />
-      </p>
 
+      <p>Atenciosamente,</p>
       <div class="footer">
         <img
           src="https://i.imgur.com/tAZu4tq.png"
@@ -91,9 +97,9 @@
           class="logo"
         />
         <div class="address">
+          Sistema CNA/SENAR/ICNA. <br />
           SGAN Quadra 601, Módulo K - Ed. Antônio Ernesto de Salvo<br />
           Brasília - Distrito Federal, CEP: 70830-903.<br />
-          Sistema CNA/SENAR/ICNA.
         </div>
       </div>
     </div>
