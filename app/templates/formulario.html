@@ -85,7 +85,7 @@
               />
             </div>
             <div class="form-group">
-              <label for="email*">E-mail</label>
+              <label for="email">E-mail*</label>
               <input
                 type="email"
                 id="email"
@@ -119,7 +119,7 @@
           </div>
           <div class="form-group">
             <label for="municipio">Município</label>
-            <select id="municipio" name="municipio" required></select>
+            <select id="municipio" name="municipio"></select>
           </div>
           <div class="flex-row">
             <div class="form-group">
@@ -165,91 +165,96 @@
             </option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="nome_produto">Nome/marca do produto</label>
-          <input
-            type="text"
-            id="nome_produto"
-            name="nome_produto"
-            maxlength="120"
-          />
-        </div>
-        <div class="form-group">
-          <label for="num_servico_inspecao"
-            >Número do serviço de inspeção do produto</label
-          >
-          <input
-            type="text"
-            id="num_servico_inspecao"
-            name="num_servico_inspecao"
-            maxlength="120"
-          />
-        </div>
-        <div class="form-group">
-          <label for="lote">Lote</label>
-          <input type="text" id="lote" name="lote" maxlength="15" />
-        </div>
-
-        <div class="form-group">
-          <label for="capacidade_produtiva_anual"
-            >Capacidade produtiva anual</label
-          >
-          <input
-            type="text"
-            id="capacidade_produtiva_anual"
-            name="capacidade_produtiva_anual"
-            maxlength="120"
-          />
-        </div>
-        <div class="form-group">
-          <label for="producao_queijo_anual"
-            >Quantidade de queijo produzido anualmente</label
-          >
-          <input
-            type="text"
-            id="producao_queijo_anual"
-            name="producao_queijo_anual"
-            maxlength="120"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="quantidade_amostras">Quantidade de amostras</label>
-          <input
-            type="text"
-            id="quantidade_amostras"
-            name="quantidade_amostras"
-            maxlength="120"
-          />
-        </div>
-        <div class="form-group">
-          <label for="quantidade_gramas_embalagem"
-            >Quantidade em gramas por embalagem</label
-          >
-          <input
-            type="text"
-            id="quantidade_gramas_embalagem"
-            name="quantidade_gramas_embalagem"
-            maxlength="120"
-          />
-        </div>
-        <div class="flex-row">
+        <div id="product-fields">
           <div class="form-group">
-            <label for="data_fabricacao_amostra"
-              >Data de fabricação da amostra</label
-            >
+            <label for="nome_produto">Nome/marca do produto</label>
             <input
-              type="date"
-              id="data_fabricacao_amostra"
-              name="data_fabricacao_amostra"
+              type="text"
+              id="nome_produto"
+              name="nome_produto"
+              maxlength="120"
             />
           </div>
           <div class="form-group">
-            <label for="validade_amostra">Validade da amostra</label>
-            <input type="date" id="validade_amostra" name="validade_amostra" />
+            <label for="num_servico_inspecao"
+              >Número do serviço de inspeção do produto</label
+            >
+            <input
+              type="text"
+              id="num_servico_inspecao"
+              name="num_servico_inspecao"
+              maxlength="120"
+            />
+          </div>
+          <div class="form-group">
+            <label for="lote">Lote</label>
+            <input type="text" id="lote" name="lote" maxlength="15" />
+          </div>
+
+          <div class="form-group">
+            <label for="capacidade_produtiva_anual"
+              >Capacidade produtiva anual</label
+            >
+            <input
+              type="text"
+              id="capacidade_produtiva_anual"
+              name="capacidade_produtiva_anual"
+              maxlength="120"
+            />
+          </div>
+          <div class="form-group">
+            <label for="producao_queijo_anual"
+              >Quantidade de queijo produzido anualmente</label
+            >
+            <input
+              type="text"
+              id="producao_queijo_anual"
+              name="producao_queijo_anual"
+              maxlength="120"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="quantidade_amostras">Quantidade de amostras</label>
+            <input
+              type="text"
+              id="quantidade_amostras"
+              name="quantidade_amostras"
+              maxlength="120"
+            />
+          </div>
+          <div class="form-group">
+            <label for="quantidade_gramas_embalagem"
+              >Quantidade em gramas por embalagem</label
+            >
+            <input
+              type="text"
+              id="quantidade_gramas_embalagem"
+              name="quantidade_gramas_embalagem"
+              maxlength="120"
+            />
+          </div>
+          <div class="flex-row">
+            <div class="form-group">
+              <label for="data_fabricacao_amostra"
+                >Data de fabricação da amostra</label
+              >
+              <input
+                type="date"
+                id="data_fabricacao_amostra"
+                name="data_fabricacao_amostra"
+              />
+            </div>
+            <div class="form-group">
+              <label for="validade_amostra">Validade da amostra</label>
+              <input
+                type="date"
+                id="validade_amostra"
+                name="validade_amostra"
+              />
+            </div>
           </div>
         </div>
-
         <div class="form-group">
           <label for="fonte_informacao"
             >Como você recebeu informações sobre o PRÊMIO CNA BRASIL ARTESANAL

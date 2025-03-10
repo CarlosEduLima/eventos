@@ -31,6 +31,20 @@ async function loadCities(stateAcronym) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  const categoriaInscricao = document.getElementById('categoria_inscricao');
+  const productFields = document.getElementById('product-fields');
+
+  function toggleProductFields() {
+    if (categoriaInscricao.value) {
+      productFields.style.display = 'block';
+    } else {
+      productFields.style.display = 'none';
+    }
+  }
+
+  categoriaInscricao.addEventListener('change', toggleProductFields);
+
+  toggleProductFields();
   loadStates();
 });
 
@@ -99,7 +113,6 @@ async function checkCpfCnpj() {
       }
 
       if (data.num_categorias >= 3) {
-        // Redirecionar para a tela de confirmação de inscrição
         window.location.href = `/confirmacao/${data.id}`;
         return;
       }
@@ -130,7 +143,11 @@ async function checkCpfCnpj() {
       document.getElementById('categoriaForm').style.display = 'block';
     }
   } catch (error) {
-    console.error("Erro ao verificar CPF/CNPJ:", error);
+    Swal.fire({
+      icon: "error",
+      title: "Erro Interno",
+      text: "Desculpe, ocorreu um problema ao processar sua solicitação. Por favor, tente novamente mais tarde ou entre em contato com o suporte.",
+    });
   }
 }
 
@@ -165,7 +182,6 @@ document.getElementById("inscricaoForm").addEventListener("submit", function (ev
       }
     })
     .catch(function (error) {
-      console.error(error);
       Swal.fire({
         icon: "error",
         title: "Oops...",
@@ -178,8 +194,6 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
   event.preventDefault();
   
   var form = this;
-  var test = new FormData(form)
-  console.log(test)
   fetch(form.action, {
     method: form.method,
     body: new FormData(form),
@@ -206,7 +220,6 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
       }
     })
     .catch(function (error) {
-      console.error(error);
       Swal.fire({
         icon: "error",
         title: "Oops...",
