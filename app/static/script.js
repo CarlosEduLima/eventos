@@ -109,7 +109,6 @@ async function checkCpfCnpj() {
           text: 'Você já está inscrito, mas ainda não confirmou sua inscrição. Por favor, verificar link de confirmação enviado por e-mail.',
           icon: 'warning',
         })
-        return;
       }
 
       if (data.num_categorias >= 3) {
