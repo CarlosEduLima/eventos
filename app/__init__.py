@@ -23,6 +23,8 @@ app.config["MAIL_SERVER"] = "smtp.cna.org.br"
 app.config["MAIL_PORT"] = 587
 app.config["MAIL_DEFAULT_SENDER"] = "premioartesalqueijo@cna.org.br"       
 mail = Mail(app)
+
+INSCRICAO_CONFIRMADA_TEMPLATE = 'inscricao_confirmada.html'
 class Inscricao(db.Model):
     __tablename__ = 'inscricao'  
     __table_args__ = {'schema': 'premio-artesanal-queijo' }
@@ -250,18 +252,3 @@ def confirm(id):
         return  render_template('inscricao_confirmada.html'), 200
     return  render_template('inscricao_confirmada.html')
 
-""" @app.route("/download_excel", methods=["GET"])
-def download_excel():
-        query_sets = Inscricao.query.all()
-        data = [inscricao.to_dict() for inscricao in query_sets]
-        output = io.BytesIO()
-        sheet = p.get_sheet(records=data)
-        sheet.save_to_memory("xlsx", output)
-        output.seek(0)
-
-        return send_file(
-            output,
-            as_attachment=True,
-            download_name="Inscricoes.xlsx",
-            mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        ) """

@@ -150,6 +150,19 @@ async function checkCpfCnpj() {
   }
 }
 
+const swalMessages = {
+  success: {
+    icon: "success",
+    title: "Inscrição realizada!",
+    text: 'Foi enviado um link de confirmação para o e-mail fornecido.',
+  },
+  error: {
+    icon: "error",
+    title: "Oops...",
+    text: "Erro ao enviar formulário. Tente novamente mais tarde.",
+  }
+}
+
 document.getElementById("inscricaoForm").addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -160,32 +173,15 @@ document.getElementById("inscricaoForm").addEventListener("submit", function (ev
   })
     .then(function (response) {
       if (response.status === 200) {
-        Swal.fire({
-          icon: "success",
-          title: "Inscrição realizada!",
-          text: 'Foi enviado um link de confirmação para o e-mail fornecido.',
-        }).then(function () {
+        Swal.fire(swalMessages.success).then(function () {
           location.reload();
         });
-      } else if (response.status === 400) {
-        Swal.fire({
-          icon: "warning",
-          title: "Email já cadastrado.",
-        });
-      } else {
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: "Erro ao enviar formulário. Tente novamente mais tarde.",
-        });
+      }else {
+        Swal.fire(swalMessages.error);
       }
     })
     .catch(function (error) {
-      Swal.fire({
-        icon: "error",
-        title: "Oops...",
-        text: "Erro ao enviar formulário. Tente novamente mais tarde.",
-      });
+      Swal.fire(swalMessages.error);
     });
 });
 
@@ -205,24 +201,11 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
         }).then(function () {
           location.reload();
         });
-      } else if (response.status === 400) {
-        Swal.fire({
-          icon: "warning",
-          title: "Email já cadastrado.",
-        });
       } else {
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: "Erro ao enviar formulário. Tente novamente mais tarde.",
-        });
+        Swal.fire(swalMessages.error);
       }
     })
     .catch(function (error) {
-      Swal.fire({
-        icon: "error",
-        title: "Oops...",
-        text: "Erro ao enviar formulário. Tente novamente mais tarde.",
-      });
+      Swal.fire(swalMessages.error);
     });
 });
