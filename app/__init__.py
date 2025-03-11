@@ -241,7 +241,7 @@ def confirmacao(id_inscricao):
     first_name = inscricao.nome.split()[0]
     if not (inscricao.confirmacao):
         return  render_template('confirmacao_inscricao.html', id_inscricao=id_inscricao, nome=first_name)
-    return  render_template('inscricao_confirmada.html')
+    return  render_template(INSCRICAO_CONFIRMADA_TEMPLATE)
 
 @app.route("/confirm/<id>", methods=['GET'])
 def confirm(id):
@@ -249,6 +249,6 @@ def confirm(id):
     if not inscricao.confirmacao:
         inscricao.confirmacao = True
         db.session.commit()
-        return  render_template('inscricao_confirmada.html'), 200
-    return  render_template('inscricao_confirmada.html')
+        return  render_template(INSCRICAO_CONFIRMADA_TEMPLATE), 200
+    return  render_template(INSCRICAO_CONFIRMADA_TEMPLATE)
 
