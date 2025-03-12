@@ -19,6 +19,9 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
+USERNAME = os.getenv("ADMIN_USER_NAME")
+PASSWORD = os.getenv("ADMIN_PASSWORD")
+
 app.config["MAIL_SERVER"] = "smtp.cna.org.br"
 app.config["MAIL_PORT"] = 587
 app.config["MAIL_DEFAULT_SENDER"] = "premioartesalqueijo@cna.org.br"       
@@ -249,9 +252,6 @@ def confirm(id):
         db.session.commit()
         return  render_template('inscricao_confirmada.html'), 200
     return  render_template('inscricao_confirmada.html')
-
-USERNAME = 'admin'
-PASSWORD = 'pba@Cna123456'
 
 def check_auth(username, password):
     return username == USERNAME and password == PASSWORD
