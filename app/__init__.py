@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, redirect, render_template, request, send_file, url_for
+from flask import Flask, jsonify, redirect, render_template, request, send_file, url_for, Response
 from flask_sqlalchemy import SQLAlchemy
 from flask_mail import Mail, Message
 from flask_migrate import Migrate
@@ -18,6 +18,9 @@ app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
+
+USERNAME = os.getenv("ADMIN_USER_NAME")
+PASSWORD = os.getenv("ADMIN_PASSWORD")
 
 app.config["MAIL_SERVER"] = "smtp.cna.org.br"
 app.config["MAIL_PORT"] = 587
@@ -249,6 +252,52 @@ def confirm(id):
     if not inscricao.confirmacao:
         inscricao.confirmacao = True
         db.session.commit()
-        return  render_template(INSCRICAO_CONFIRMADA_TEMPLATE), 200
-    return  render_template(INSCRICAO_CONFIRMADA_TEMPLATE)
+        return  render_template('inscricao_confirmada.html'), 200
+    return  render_template('inscricao_confirmada.html')
 
+def check_auth(username, password):
+    return username == USERNAME and password == PASSWORD
+
+def authenticate():
+    return Response(
+        'Você precisa fazer login com credenciais válidas.', 401,
+        {'WWW-Authenticate': 'Basic realm="Login Required"'}
+    )
+
+def requires_auth(f):
+    def decorated(*args, **kwargs):
+        auth = request.authorization
+        if not auth or not check_auth(auth.username, auth.password):
+            return authenticate()
+        return f(*args, **kwargs)
+    return decorated
+
+@app.route("/download_excel", methods=["GET"])
+@requires_auth
+def download_excel():
+    query_sets = Inscricao.query.all()
+    data = []
+
+    for inscricao in query_sets:
+        inscricao_dict = inscricao.to_dict()
+        categorias = CategoriaInscricao.query.filter_by(inscricao_id=inscricao.id).all()
+        
+        if categorias:
+            for categoria in categorias:
+                categoria_dict = categoria.to_dict()
+                combined_dict = {**inscricao_dict, **categoria_dict}
+                data.append(combined_dict)
+        else:
+            data.append(inscricao_dict)
+
+    output = io.BytesIO()
+    sheet = p.get_sheet(records=data)
+    sheet.save_to_memory("xlsx", output)
+    output.seek(0)
+
+    return send_file(
+        output,
+        as_attachment=True,
+        download_name="Inscricoes.xlsx",
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )
