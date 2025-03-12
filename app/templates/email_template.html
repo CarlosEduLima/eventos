@@ -1,7 +1,7 @@
-<!-- templates/email_template.html -->
 <!DOCTYPE html>
 <html lang="pt">
   <head>
+    <title>Template E-mail</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.2" />
     <style>
@@ -9,7 +9,7 @@
         font-family: Arial, sans-serif;
         margin: 0;
         padding: 20px;
-        color: #444444; /* Cor do texto em preto */
+        color: #444444;
         text-align: justify;
       }
       .container {
@@ -20,14 +20,27 @@
         margin-left: 5px;
       }
       .header-img {
-        width: 100%; /* Faz a imagem ocupar toda a largura do container */
-        height: auto; /* Mantém a proporção da imagem */
-        display: block; /* Exibe a imagem como um bloco */
-        margin: 0 auto; /* Centraliza a imagem horizontalmente */
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
       }
       h1,
       h2 {
-        color: #5c4033; /* Tons escuros de marrom para h1 e h2 */
+        color: #5c4033;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 16px;
+        color: #ffffff;
+        background-color: #5c4033;
+        text-decoration: none;
+        border-radius: 5px;
+        text-align: center;
+      }
+      .btn:hover {
+        background-color: #4a3329;
       }
       .footer {
         display: flex;
@@ -36,11 +49,11 @@
         padding-top: 20px;
         padding-bottom: 20px;
         padding-left: 10px;
-        background: #010a29; /* Cor de fundo do rodapé em um tom marrom */
-        color: #ffffff; /* Cor do texto no rodapé em branco para contraste */
+        background: #010a29;
+        color: #ffffff;
       }
       .logo {
-        width: 60px; /* Ajuste a largura conforme necessário */
+        width: 60px;
         margin-right: 10px;
       }
       .address {
@@ -54,15 +67,21 @@
     <div class="container">
       <img
         class="header-img"
-        src="https://i.imgur.com/NjoN9ez.png"
+        src="https://i.imgur.com/jucNp3x.png"
         alt="Logo da Empresa"
       />
       <h1>Confirmação de Inscrição</h1>
       <h2>Prezado(a) {{ nome }},</h2>
       <p>
         Agradecemos sua inscrição para o
-        <strong>Prêmio Brasil Artesanaç - Queijo</strong>.
+        <strong>Prêmio Brasil Artesanal - Queijo</strong>.
       </p>
+      <p>Para confirmar sua inscrição, por favor clique no link abaixo:</p>
+      <br />
+      <p>
+        <a href="{{ link_confirmacao }}" class="btn">Confirmar Inscrição</a>
+      </p>
+      <br />
       <p>
         Para mais informações acesse
         <a
@@ -70,20 +89,8 @@
           >aqui.</a
         >
       </p>
-      <p>
-        Lembramos que será necessário realizar a identificação na recepção do
-        local. Encorajamos todos os participantes a chegarem com antecedência
-        para facilitar o processo de entrada.
-      </p>
-      <p>Atenciosamente,</p>
-      <p>
-        Sistema CNA / SENAR / Instituto CNA<br />
-        SGAN Quadra 601, Módulo K - Ed. Antônio Ernesto de Salvo<br />
-        Brasília - Distrito Federal<br />
-        CEP: 70830-903<br />
-        Telefone: (61) 2109-1400<br />
-      </p>
 
+      <p>Atenciosamente,</p>
       <div class="footer">
         <img
           src="https://i.imgur.com/tAZu4tq.png"
@@ -91,9 +98,9 @@
           class="logo"
         />
         <div class="address">
+          Sistema CNA/SENAR/ICNA. <br />
           SGAN Quadra 601, Módulo K - Ed. Antônio Ernesto de Salvo<br />
           Brasília - Distrito Federal, CEP: 70830-903.<br />
-          Sistema CNA/SENAR/ICNA.
         </div>
       </div>
     </div>

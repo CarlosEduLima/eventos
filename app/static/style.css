@@ -179,11 +179,9 @@ input[type="date"]{
     cursor: pointer;
     font-size: 16px;
     font-weight: 700;
-    transition: background-image 0.3s, transform 0.2s;
+    transition: background-image 0.3s, transform 0.5s;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    margin-top: 20px;
-    margin-bottom: 30px;
-    transition: transform 0.5s; /* Torna a transição mais lenta para 0.5 segundos */
+    margin: 50px 0 50px 0;
 }
 
 .user-info .form-group {
@@ -245,7 +243,7 @@ input[type="date"]{
 }
 
 
-.title-block i.fas {
+.title-block em.fas {
     font-size: 20px;
     margin-right: 10px;
     margin-left: 5px;
@@ -264,9 +262,11 @@ select#tipo_desafio {
 .input-icon {
     position: relative;
     max-width: 250px;
+    flex: 1;
+    margin: 0 0px 0 45px;
 }
   
-.input-icon i {
+.input-icon em {
     color: #aaa;
 }
   
@@ -342,11 +342,6 @@ select#tipo_desafio {
 
   }
 
-  .input-icon {
-    flex: 1;
-    margin: 0 0px 0 45px;
-  }
-
   .form-group.input-icon2 {
     flex: 1;
     margin: 0 30px 0 0px;
@@ -366,7 +361,6 @@ select#tipo_desafio {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 10px;
     flex-direction: column;
     margin: 0 15px 0 15px;
 }
@@ -505,17 +499,10 @@ h3 strong {
 }
 
 .sub-label {
-    font-size: smaller; /* Diminui o tamanho da fonte do sub-label */
-    color: #666; /* Cor cinza para o sub-label, opcional */
-    margin-left: 4px; /* Espaçamento entre o texto "Área" e o sub-label */
+    font-size: smaller;
+    color: #666; 
+    margin-left: 4px; 
   }
-
-.custom-p {
-    margin-left: 10px;
-    font-size: 14px;
-    color: #3D3D3D;
-    /* Adicione mais estilos conforme necessário */
-}
 
 .container {
     display: flex;
@@ -535,14 +522,6 @@ h3 strong {
     max-height: 100%;
     margin-right: 20px; /* Espaçamento ajustado */
   }
-
-  .custom-p {
-    font-size: 14px; /* Tamanho de fonte ajustado */
-    color: #333; /* Cor de fonte mais escura para melhor leitura */
-    margin: 0; /* Removendo margem padrão */
-    line-height: 1.5; /* Espaçamento de linha para melhor leitura */
-  }
-
 
   @media (max-width: 768px) {
     body {

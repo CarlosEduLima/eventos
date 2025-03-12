@@ -35,6 +35,13 @@ build:
   tags:
     - k8s-dev
 
+# Ambiente de dev
+deploy_dev:
+  extends: .deploy_dev
+  stage: deploy
+  tags:
+    - k8s-dev
+
 # Ambiente de staging
 deploy_stg:
   extends: .deploy_stg

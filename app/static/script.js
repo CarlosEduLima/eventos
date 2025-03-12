@@ -31,6 +31,20 @@ async function loadCities(stateAcronym) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  const categoriaInscricao = document.getElementById('categoria_inscricao');
+  const productFields = document.getElementById('product-fields');
+
+  function toggleProductFields() {
+    if (categoriaInscricao.value) {
+      productFields.style.display = 'block';
+    } else {
+      productFields.style.display = 'none';
+    }
+  }
+
+  categoriaInscricao.addEventListener('change', toggleProductFields);
+
+  toggleProductFields();
   loadStates();
 });
 
@@ -95,11 +109,9 @@ async function checkCpfCnpj() {
           text: 'Você já está inscrito, mas ainda não confirmou sua inscrição. Por favor, verificar link de confirmação enviado por e-mail.',
           icon: 'warning',
         })
-        return;
       }
 
       if (data.num_categorias >= 3) {
-        // Redirecionar para a tela de confirmação de inscrição
         window.location.href = `/confirmacao/${data.id}`;
         return;
       }
@@ -130,7 +142,24 @@ async function checkCpfCnpj() {
       document.getElementById('categoriaForm').style.display = 'block';
     }
   } catch (error) {
-    console.error("Erro ao verificar CPF/CNPJ:", error);
+    Swal.fire({
+      icon: "error",
+      title: "Erro Interno",
+      text: "Desculpe, ocorreu um problema ao processar sua solicitação. Por favor, tente novamente mais tarde ou entre em contato com o suporte.",
+    });
+  }
+}
+
+const swalMessages = {
+  success: {
+    icon: "success",
+    title: "Inscrição realizada!",
+    text: 'Foi enviado um link de confirmação para o e-mail fornecido.',
+  },
+  error: {
+    icon: "error",
+    title: "Oops...",
+    text: "Erro ao enviar formulário. Tente novamente mais tarde.",
   }
 }
 
@@ -144,33 +173,15 @@ document.getElementById("inscricaoForm").addEventListener("submit", function (ev
   })
     .then(function (response) {
       if (response.status === 200) {
-        Swal.fire({
-          icon: "success",
-          title: "Inscrição realizada!",
-          text: 'Foi enviado um link de confirmação para o e-mail fornecido.',
-        }).then(function () {
+        Swal.fire(swalMessages.success).then(function () {
           location.reload();
         });
-      } else if (response.status === 400) {
-        Swal.fire({
-          icon: "warning",
-          title: "Email já cadastrado.",
-        });
-      } else {
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: "Erro ao enviar formulário. Tente novamente mais tarde.",
-        });
+      }else {
+        Swal.fire(swalMessages.error);
       }
     })
     .catch(function (error) {
-      console.error(error);
-      Swal.fire({
-        icon: "error",
-        title: "Oops...",
-        text: "Erro ao enviar formulário. Tente novamente mais tarde.",
-      });
+      Swal.fire(swalMessages.error);
     });
 });
 
@@ -178,8 +189,6 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
   event.preventDefault();
   
   var form = this;
-  var test = new FormData(form)
-  console.log(test)
   fetch(form.action, {
     method: form.method,
     body: new FormData(form),
@@ -192,25 +201,11 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
         }).then(function () {
           location.reload();
         });
-      } else if (response.status === 400) {
-        Swal.fire({
-          icon: "warning",
-          title: "Email já cadastrado.",
-        });
       } else {
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: "Erro ao enviar formulário. Tente novamente mais tarde.",
-        });
+        Swal.fire(swalMessages.error);
       }
     })
     .catch(function (error) {
-      console.error(error);
-      Swal.fire({
-        icon: "error",
-        title: "Oops...",
-        text: "Erro ao enviar formulário. Tente novamente mais tarde.",
-      });
+      Swal.fire(swalMessages.error);
     });
 });
