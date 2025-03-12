@@ -23,6 +23,8 @@ app.config["MAIL_SERVER"] = "smtp.cna.org.br"
 app.config["MAIL_PORT"] = 587
 app.config["MAIL_DEFAULT_SENDER"] = "premioartesalqueijo@cna.org.br"       
 mail = Mail(app)
+
+INSCRICAO_CONFIRMADA_TEMPLATE = 'inscricao_confirmada.html'
 class Inscricao(db.Model):
     __tablename__ = 'inscricao'  
     __table_args__ = {'schema': 'premio-artesanal-queijo' }
@@ -239,7 +241,7 @@ def confirmacao(id_inscricao):
     first_name = inscricao.nome.split()[0]
     if not (inscricao.confirmacao):
         return  render_template('confirmacao_inscricao.html', id_inscricao=id_inscricao, nome=first_name)
-    return  render_template('inscricao_confirmada.html')
+    return  render_template(INSCRICAO_CONFIRMADA_TEMPLATE)
 
 @app.route("/confirm/<id>", methods=['GET'])
 def confirm(id):
@@ -247,21 +249,6 @@ def confirm(id):
     if not inscricao.confirmacao:
         inscricao.confirmacao = True
         db.session.commit()
-        return  render_template('inscricao_confirmada.html'), 200
-    return  render_template('inscricao_confirmada.html')
+        return  render_template(INSCRICAO_CONFIRMADA_TEMPLATE), 200
+    return  render_template(INSCRICAO_CONFIRMADA_TEMPLATE)
 
-""" @app.route("/download_excel", methods=["GET"])
-def download_excel():
-        query_sets = Inscricao.query.all()
-        data = [inscricao.to_dict() for inscricao in query_sets]
-        output = io.BytesIO()
-        sheet = p.get_sheet(records=data)
-        sheet.save_to_memory("xlsx", output)
-        output.seek(0)
-
-        return send_file(
-            output,
-            as_attachment=True,
-            download_name="Inscricoes.xlsx",
-            mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        ) """
