@@ -165,11 +165,23 @@ const swalMessages = {
 
 document.getElementById("inscricaoForm").addEventListener("submit", function (event) {
   event.preventDefault();
-
+  
   var form = this;
+  const capacidadeProdutivaAnual = form.querySelector("#capacidade_produtiva_anual");
+  const producaoQueijoAnual = form.querySelector("#producao_queijo_anual");
+
+  const formData = new FormData(form);
+
+  if (capacidadeProdutivaAnual.value) {
+    formData.set("capacidade_produtiva_anual", `${capacidadeProdutivaAnual.value}KG`);
+  }
+  if (producaoQueijoAnual.value) {
+    formData.set("producao_queijo_anual", `${producaoQueijoAnual.value}KG`);
+  }
+
   fetch(form.action, {
     method: form.method,
-    body: new FormData(form),
+    body: formData,
   })
     .then(function (response) {
       if (response.status === 200) {
@@ -189,9 +201,21 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
   event.preventDefault();
   
   var form = this;
+  const capacidadeProdutivaAnual = form.querySelector("#capacidade_produtiva_anual");
+  const producaoQueijoAnual = form.querySelector("#producao_queijo_anual");
+
+  const formData = new FormData(form);
+
+  if (capacidadeProdutivaAnual.value) {
+    formData.set("capacidade_produtiva_anual", `${capacidadeProdutivaAnual.value}KG`);
+  }
+  if (producaoQueijoAnual.value) {
+    formData.set("producao_queijo_anual", `${producaoQueijoAnual.value}KG`);
+  }
+
   fetch(form.action, {
     method: form.method,
-    body: new FormData(form),
+    body: formData,
   })
     .then(function (response) {
       if (response.status === 200) {
