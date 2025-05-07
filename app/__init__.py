@@ -104,8 +104,7 @@ with app.app_context():
 
 @app.route('/', methods=['GET'])
 def index():
-  
-    return render_template('formulario.html')
+    return  render_template('encerramento_inscricao.html')
 
 def send_email(to_email, subject, template, **kwargs):
     with app.app_context():
@@ -116,6 +115,10 @@ def send_email(to_email, subject, template, **kwargs):
 @app.route("/inscricao", methods=["POST"])
 def add_inscricao():
     try:
+        inscricao = Inscricao.query.filter_by(cpf_cnpj=cpf_cnpj).first()
+        if inscricao:
+            return jsonify({"error": "CPF/CNPJ já incrito"}), 400
+
         nome = request.form["nome"]
         cpf_cnpj = request.form["cpf_cnpj"]
         nir_cnpj_rural = request.form["nir_cnpj_rural"]
