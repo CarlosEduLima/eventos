@@ -6,7 +6,6 @@ include:
 
 stages:
   - gitleaks
-  - scan
   - build
   - deploy
 
