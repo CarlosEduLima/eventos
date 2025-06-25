@@ -24,25 +24,26 @@ PASSWORD = os.getenv("ADMIN_PASSWORD")
 
 app.config["MAIL_SERVER"] = "smtp.cna.org.br"
 app.config["MAIL_PORT"] = 587
-app.config["MAIL_DEFAULT_SENDER"] = "premioartesalqueijo@cna.org.br"       
+app.config["MAIL_DEFAULT_SENDER"] = "premioartesalpimenta@cna.org.br"       
 mail = Mail(app)
 
 INSCRICAO_CONFIRMADA_TEMPLATE = 'inscricao_confirmada.html'
 class Inscricao(db.Model):
     __tablename__ = 'inscricao'  
-    __table_args__ = {'schema': 'premio-artesanal-queijo' }
+    __table_args__ = {'schema': 'pba-pimenta' }
     id = db.Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     nome = db.Column(db.String(120), nullable=False)
-    cpf_cnpj = db.Column(db.String(20), nullable=False)
-    email = db.Column(db.String(150), nullable=False)
     telefone = db.Column(db.String(20), nullable=False)
-    cep = db.Column(db.String(10), nullable=True)
-    estado = db.Column(db.String(50), nullable=True)
-    municipio = db.Column(db.String(50), nullable=True)
+    email = db.Column(db.String(150), nullable=False)
+    cpf_cnpj = db.Column(db.String(20), nullable=False)
     nir_cnpj_rural = db.Column(db.String(120), nullable=True)
+    municipio = db.Column(db.String(50), nullable=True)
+    estado = db.Column(db.String(50), nullable=True)
+    cep = db.Column(db.String(10), nullable=True)
     nome_agroindustria = db.Column(db.String(120), nullable=True)
     endereco_agroindustria = db.Column(db.String(120), nullable=True)
     fonte_informacao = db.Column(db.String(120), nullable=True)
+    observacoes = db.Column(db.String(500), nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow())
     updated_at = db.Column(db.DateTime, default=datetime.utcnow())
     link_confirmacao = db.Column(db.String(150))
@@ -52,34 +53,35 @@ class Inscricao(db.Model):
         return {
             "id": str(self.id),
             "nome": self.nome,
-            "cpf_cnpj": self.cpf_cnpj,
-            "email": self.email,
             "telefone": self.telefone,
-            "cep": self.cep,
-            "estado": self.estado,
-            "municipio": self.municipio,
+            "email": self.email,
+            "cpf_cnpj": self.cpf_cnpj,
             "nir_cnpj_rural": self.nir_cnpj_rural,
+            "municipio": self.municipio,
+            "estado": self.estado,
+            "cep": self.cep,
             "nome_agroindustria": self.nome_agroindustria,
             "endereco_agroindustria": self.endereco_agroindustria,
             "fonte_informacao": self.fonte_informacao,
+            "observacoes": self.observacoes,
             "link_confirmacao": self.link_confirmacao,
             "confirmacao": self.confirmacao
         }
 
 class CategoriaInscricao(db.Model):
     __tablename__ = 'categoria_inscricao'
-    __table_args__ = {'schema': 'premio-artesanal-queijo' }
+    __table_args__ = {'schema': 'pba-pimenta' }
     id = db.Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    inscricao_id = db.Column(UUID(as_uuid=True), db.ForeignKey('premio-artesanal-queijo.inscricao.id'), nullable=False)
+    inscricao_id = db.Column(UUID(as_uuid=True), db.ForeignKey('pba-pimenta.inscricao.id'), nullable=False)
     nome_produto = db.Column(db.String(120), nullable=True)
-    num_servico_inspecao = db.Column(db.String(120), nullable=True)
     lote = db.Column(db.String(120), nullable=True)
     capacidade_produtiva_anual = db.Column(db.String(120), nullable=True)
     quantidade_amostras = db.Column(db.String(120), nullable=True)
     quantidade_gramas_embalagem = db.Column(db.String(120), nullable=True)
     data_fabricacao_amostra = db.Column(db.String(120), nullable=True)
     validade_amostra = db.Column(db.String(120), nullable=True)
-    producao_queijo_anual = db.Column(db.String(120), nullable=True)
+    producao_anual = db.Column(db.String(120), nullable=True)
+    observacoes = db.Column(db.String(500), nullable=True)
     categoria_inscricao = db.Column(db.String(120), nullable=True) 
     inscricao = db.relationship('Inscricao', backref=db.backref('categorias', lazy=True))
 
@@ -88,14 +90,14 @@ class CategoriaInscricao(db.Model):
             "id": str(self.id),
             "inscricao_id": str(self.inscricao_id),
             "nome_produto": self.nome_produto,
-            "num_servico_inspecao" : self.nome_produto,
             "lote": self.lote,
             "capacidade_produtiva_anual": self.capacidade_produtiva_anual,
             "quantidade_amostras": self.quantidade_amostras,
             "quantidade_gramas_embalagem": self.quantidade_gramas_embalagem,
             "data_fabricacao_amostra": self.data_fabricacao_amostra,
             "validade_amostra": self.validade_amostra,
-            "producao_queijo_anual": self.producao_queijo_anual,
+            "producao_anual": self.producao_anual,
+            "observacoes": self.observacoes,
             "categoria_inscricao": self.categoria_inscricao
         }
 
@@ -104,7 +106,7 @@ with app.app_context():
 
 @app.route('/', methods=['GET'])
 def index():
-    return  render_template('encerramento_inscricao.html')
+    return  render_template('formulario.html')
 
 def send_email(to_email, subject, template, **kwargs):
     with app.app_context():
@@ -115,10 +117,6 @@ def send_email(to_email, subject, template, **kwargs):
 @app.route("/inscricao", methods=["POST"])
 def add_inscricao():
     try:
-        inscricao = Inscricao.query.filter_by(cpf_cnpj=cpf_cnpj).first()
-        if inscricao:
-            return jsonify({"error": "CPF/CNPJ já incrito"}), 400
-
         nome = request.form["nome"]
         cpf_cnpj = request.form["cpf_cnpj"]
         nir_cnpj_rural = request.form["nir_cnpj_rural"]
@@ -130,16 +128,20 @@ def add_inscricao():
         nome_agroindustria = request.form["nome_agroindustria"]
         endereco_agroindustria = request.form["endereco_agroindustria"]
         nome_produto = request.form["nome_produto"]
-        num_servico_inspecao = request.form["num_servico_inspecao"]
         lote = request.form["nome_produto"]
         capacidade_produtiva_anual = request.form["capacidade_produtiva_anual"]
         quantidade_amostras = request.form["quantidade_amostras"]
         quantidade_gramas_embalagem = request.form["quantidade_gramas_embalagem"]
         data_fabricacao_amostra = request.form["data_fabricacao_amostra"]
         validade_amostra = request.form["validade_amostra"]
-        producao_queijo_anual = request.form["producao_queijo_anual"]
+        producao_anual = request.form["producao_anual"]
         categoria_inscricao = request.form["categoria_inscricao"]
+        observacoes = request.form["observacoes"]
         fonte_informacao = request.form["fonte_informacao"]
+        
+        inscricao = Inscricao.query.filter_by(cpf_cnpj=cpf_cnpj).first()
+        if inscricao:
+            return jsonify({"error": "CPF/CNPJ já incrito"}), 400
 
         new_inscription = Inscricao(
             nome=nome,
@@ -164,14 +166,14 @@ def add_inscricao():
             new_inscription_category = CategoriaInscricao(
                 inscricao_id=new_inscription.id,
                 nome_produto=nome_produto,
-                num_servico_inspecao=num_servico_inspecao,
                 lote=lote,
                 capacidade_produtiva_anual=capacidade_produtiva_anual,
                 quantidade_amostras=quantidade_amostras,
                 quantidade_gramas_embalagem=quantidade_gramas_embalagem,
                 data_fabricacao_amostra=data_fabricacao_amostra,
                 validade_amostra=validade_amostra,
-                producao_queijo_anual=producao_queijo_anual,
+                producao_anual=producao_anual,
+                observacoes=observacoes,
                 categoria_inscricao=categoria_inscricao
             )
 
@@ -182,7 +184,7 @@ def add_inscricao():
 
         return redirect(url_for("index", success=True))
     except Exception as e:
-        print(e)
+        print('ERROR', e)
         db.session.rollback()
         return jsonify({"error": str(e)}), 500
     
@@ -191,27 +193,27 @@ def add_categoria():
     try:
         inscricao_id = request.form["inscricao_id"]
         nome_produto = request.form["nome_produto"]
-        num_servico_inspecao = request.form["num_servico_inspecao"]
         lote = request.form["lote"]
         capacidade_produtiva_anual = request.form["capacidade_produtiva_anual"]
         quantidade_amostras = request.form["quantidade_amostras"]
         quantidade_gramas_embalagem = request.form["quantidade_gramas_embalagem"]
         data_fabricacao_amostra = request.form["data_fabricacao_amostra"]
         validade_amostra = request.form["validade_amostra"]
-        producao_queijo_anual = request.form["producao_queijo_anual"]
+        producao_anual = request.form["producao_anual"]
+        observacoes = request.form["observacoes"]
         categoria_inscricao = request.form["categoria_inscricao"]
 
         new_inscription_category = CategoriaInscricao(
             inscricao_id=inscricao_id,
             nome_produto=nome_produto,
-            num_servico_inspecao=num_servico_inspecao,
             lote=lote,
             capacidade_produtiva_anual=capacidade_produtiva_anual,
             quantidade_amostras=quantidade_amostras,
             quantidade_gramas_embalagem=quantidade_gramas_embalagem,
             data_fabricacao_amostra=data_fabricacao_amostra,
             validade_amostra=validade_amostra,
-            producao_queijo_anual=producao_queijo_anual,
+            producao_anual=producao_anual,
+            observacoes=observacoes,
             categoria_inscricao=categoria_inscricao
         )
 

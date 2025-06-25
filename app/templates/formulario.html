@@ -71,7 +71,7 @@
             />
           </div>
           <div class="form-group">
-            <label for="nome">Nome completo do(a) produtor(a) do queijo*</label>
+            <label for="nome">Nome completo do(a) produtor(a)*</label>
             <input type="text" id="nome" name="nome" maxlength="120" required />
           </div>
           <div class="flex-row">
@@ -159,14 +159,11 @@
             value="categoria_inscricao"
           >
             <option value="" selected>Selecionar</option>
-            <option value="queijo-artesanal-tradicional">
-              Queijo Artesanal Tradicional de 30 à 180 dias de maturação
+            <option value="molho-pimenta-agridoce">
+              MOLHO DE PIMENTA AGRIDOCE
             </option>
-            <option value="queijo-artesanal-tratamento-termico">
-              Queijo Artesanal com tratamento térmico
-            </option>
-            <option value="queijo-artesanal-adicoes">
-              Queijo Artesanal com adições/ aromatizantes / condimentos
+            <option value="molho-pimenta-salgado">
+              MOLHO DE PIMENTA PREDOMINANTEMENTE SALGADO
             </option>
           </select>
         </div>
@@ -177,17 +174,6 @@
               type="text"
               id="nome_produto"
               name="nome_produto"
-              maxlength="120"
-            />
-          </div>
-          <div class="form-group">
-            <label for="num_servico_inspecao"
-              >Número do serviço de inspeção do produto</label
-            >
-            <input
-              type="text"
-              id="num_servico_inspecao"
-              name="num_servico_inspecao"
               maxlength="120"
             />
           </div>
@@ -208,13 +194,13 @@
             />
           </div>
           <div class="form-group">
-            <label for="producao_queijo_anual"
-              >Quantidade de queijo produzido anualmente (KG)</label
+            <label for="producao_anual"
+              >Quantidade de pimenta produzido anualmente (KG)</label
             >
             <input
               type="number"
-              id="producao_queijo_anual"
-              name="producao_queijo_anual"
+              id="producao_anual"
+              name="producao_anual"
               maxlength="120"
             />
           </div>
@@ -259,32 +245,41 @@
               />
             </div>
           </div>
+          <div class="flex-row">
+            <div class="form-group">
+              <label for="observacoes"
+                >Outras informações relevantes (de acordo com a categoria da
+                inscrição de seu produto, informe quais ingredientes são
+                adicionados à base de pimenta para caracterizá-lo como
+                “agridoce” ou como “salgado”):</label
+              >
+              <textarea id="observacoes" name="observacoes"></textarea>
+            </div>
+          </div>
         </div>
         <div class="form-group">
           <label for="fonte_informacao"
             >Como você recebeu informações sobre o PRÊMIO CNA BRASIL ARTESANAL
-            2025 – QUEIJO?</label
+            2025 – MOLHOS DE PIMENTAS?</label
           >
           <select id="fonte_informacao" name="fonte_informacao">
             <option value="" selected>Selecionar</option>
             <option value="Mídias Sociais">
               Mídias Sociais (Facebook, Instagram, Twitter, Youtube, etc.)
             </option>
-            <option value="Prestadora de serviços para o sistema">
-              E-mail-marketing
-            </option>
-            <option value="Empresária do seguimento agro">WhatsApp</option>
-            <option value="Ocupação não ligada ao agro">
+            <option value="E-mail-marketing">E-mail-marketing</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Materia/banner no site oficial da CNA/Senar">
               Matéria/banner no site oficial da CNA/Senar
             </option>
-            <option value="Ocupação não ligada ao agro">
+            <option value="Materia/banner em sites de Federação ou Sindicato">
               Matéria/banner em sites de Federação ou Sindicato
             </option>
-            <option value="Ocupação não ligada ao agro">Rádio</option>
-            <option value="Ocupação não ligada ao agro">
+            <option value="Rádio">Rádio</option>
+            <option value="Indicação de outra pessoa">
               Indicação de outra pessoa
             </option>
-            <option value="Ocupação não ligada ao agro">
+            <option value="Eventos do setor agropecuário">
               Eventos do setor agropecuário (feiras, seminários, encontros)
             </option>
             <option value="Outros">Outros</option>
@@ -321,14 +316,11 @@
             required
           >
             <option value="" selected>Selecionar</option>
-            <option value="queijo-artesanal-tradicional">
-              Queijo Artesanal Tradicional de 30 à 180 dias de maturação
+            <option value="molho-pimenta-agridoce">
+              MOLHO DE PIMENTA AGRIDOCE
             </option>
-            <option value="queijo-artesanal-tratamento-termico">
-              Queijo Artesanal com tratamento térmico
-            </option>
-            <option value="queijo-artesanal-adicoes">
-              Queijo Artesanal com adições/ aromatizantes / condimentos
+            <option value="molho-pimenta-salgado">
+              MOLHO DE PIMENTA PREDOMINANTEMENTE SALGADO
             </option>
           </select>
         </div>
@@ -338,17 +330,6 @@
             type="text"
             id="nome_produto"
             name="nome_produto"
-            maxlength="120"
-          />
-        </div>
-        <div class="form-group">
-          <label for="num_serviço_inspecao"
-            >Número do serviço de inspeção do produto</label
-          >
-          <input
-            type="text"
-            id="num_servico_inspecao"
-            name="num_servico_inspecao"
             maxlength="120"
           />
         </div>
@@ -369,13 +350,13 @@
           />
         </div>
         <div class="form-group">
-          <label for="producao_queijo_anual"
-            >Quantidade de queijo produzido anualmente (KG)</label
+          <label for="producao_anual"
+            >Quantidade de pimenta produzido anualmente (KG)</label
           >
           <input
             type="number"
-            id="producao_queijo_anual"
-            name="producao_queijo_anual"
+            id="producao_anual"
+            name="producao_anual"
             maxlength="120"
           />
         </div>
@@ -415,6 +396,18 @@
           <div class="form-group">
             <label for="validade_amostra">Validade da amostra</label>
             <input type="date" id="validade_amostra" name="validade_amostra" />
+          </div>
+        </div>
+         <div class="flex-row">
+            <div class="form-group">
+              <label for="observacoes"
+                >Outras informações relevantes (de acordo com a categoria da
+                inscrição de seu produto, informe quais ingredientes são
+                adicionados à base de pimenta para caracterizá-lo como
+                “agridoce” ou como “salgado”):</label
+              >
+              <textarea id="observacoes" name="observacoes"></textarea>
+            </div>
           </div>
         </div>
         <div class="form-group">

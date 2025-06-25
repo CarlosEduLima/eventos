@@ -218,7 +218,7 @@ input[type="date"]{
 
 .title-block {
     background: rgb(99,19,0);
-    background: linear-gradient(90deg, rgba(99,19,0,1) 35%, rgba(221,155,37,1) 100%);
+    background: linear-gradient(90deg, #8b3e2f 0%, #f2b56b 100%);
     padding: 10px 15px;
     border-top-left-radius: 20px;
     border-bottom-left-radius: 0px;
@@ -367,11 +367,11 @@ select#tipo_desafio {
 }
 
 .logo-left, .logo-right {
-    display: block;
-    max-width: 100.2%;
-    height: auto;
-    object-fit: contain;
-    margin-top: 1rem;
+    width: 100%;
+    max-height: 120px;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
 }
 
 @media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (min-resolution: 192dpi) {

@@ -168,15 +168,15 @@ document.getElementById("inscricaoForm").addEventListener("submit", function (ev
   
   var form = this;
   const capacidadeProdutivaAnual = form.querySelector("#capacidade_produtiva_anual");
-  const producaoQueijoAnual = form.querySelector("#producao_queijo_anual");
+  const producaoAnual = form.querySelector("#producao_anual");
 
   const formData = new FormData(form);
 
   if (capacidadeProdutivaAnual.value) {
     formData.set("capacidade_produtiva_anual", `${capacidadeProdutivaAnual.value}KG`);
   }
-  if (producaoQueijoAnual.value) {
-    formData.set("producao_queijo_anual", `${producaoQueijoAnual.value}KG`);
+  if (producaoAnual.value) {
+    formData.set("producao_anual", `${producaoAnual.value}KG`);
   }
 
   fetch(form.action, {
@@ -184,6 +184,7 @@ document.getElementById("inscricaoForm").addEventListener("submit", function (ev
     body: formData,
   })
     .then(function (response) {
+      console.log('res', response);
       if (response.status === 200) {
         Swal.fire(swalMessages.success).then(function () {
           location.reload();
@@ -193,6 +194,7 @@ document.getElementById("inscricaoForm").addEventListener("submit", function (ev
       }
     })
     .catch(function (error) {
+      console.log(error);
       Swal.fire(swalMessages.error);
     });
 });
@@ -202,15 +204,15 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
   
   var form = this;
   const capacidadeProdutivaAnual = form.querySelector("#capacidade_produtiva_anual");
-  const producaoQueijoAnual = form.querySelector("#producao_queijo_anual");
+  const producaoAnual = form.querySelector("#producao_anual");
 
   const formData = new FormData(form);
 
   if (capacidadeProdutivaAnual.value) {
     formData.set("capacidade_produtiva_anual", `${capacidadeProdutivaAnual.value}KG`);
   }
-  if (producaoQueijoAnual.value) {
-    formData.set("producao_queijo_anual", `${producaoQueijoAnual.value}KG`);
+  if (producaoAnual.value) {
+    formData.set("producao_anual", `${producaoAnual.value}KG`);
   }
 
   fetch(form.action, {

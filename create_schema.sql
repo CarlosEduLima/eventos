@@ -1,1 +1,1 @@
-CREATE SCHEMA "premio-artesanal-queijo";
+CREATE SCHEMA "pba-pimenta";
