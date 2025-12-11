@@ -1,1 +1,1 @@
-CREATE SCHEMA "pba-pimenta";
+CREATE SCHEMA "pba-azeite";

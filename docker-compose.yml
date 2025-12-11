@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_USER: myuser
       POSTGRES_PASSWORD: mypassword
-      POSTGRES_DB: pba_pimenta
+      POSTGRES_DB: pba_azeite
     ports:
       - "5432:5432"
     networks:

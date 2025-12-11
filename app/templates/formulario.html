@@ -35,7 +35,7 @@
   <body>
     <div class="form-wrapper">
       <form
-        action="/inscricao"
+        action="/azeite/inscricao"
         method="post"
         enctype="multipart/form-data"
         id="inscricaoForm"
@@ -46,6 +46,7 @@
         <div class="title-block">
           <h2><em class="fas fa-user"></em> Informações do Participante</h2>
         </div>
+        <span>Campos com * são obrigatórios</span>
         <div class="personal-info-form">
           <div class="form-group">
             <label for="cpf/cnpj">CPF/CNPJ*</label>
@@ -149,6 +150,16 @@
               />
             </div>
           </div>
+          <div class="form-group">
+            <div class="checkbox-container">
+              <input
+                type="checkbox"
+                id="possui_premiacao"
+                name="possui_premiacao"
+              />
+              <label for="possui_premiacao">Possui premiação</label>
+            </div>
+          </div>
         </div>
 
         <div class="form-group">
@@ -159,12 +170,8 @@
             value="categoria_inscricao"
           >
             <option value="" selected>Selecionar</option>
-            <option value="molho-pimenta-agridoce">
-              MOLHO DE PIMENTA AGRIDOCE
-            </option>
-            <option value="molho-pimenta-salgado">
-              MOLHO DE PIMENTA PREDOMINANTEMENTE SALGADO
-            </option>
+            <option value="azeite-monivarietal">AZEITE MONOVARIETAL</option>
+            <option value="azeite-blend">AZEITE BLEND</option>
           </select>
         </div>
         <div id="product-fields">
@@ -184,7 +191,7 @@
 
           <div class="form-group">
             <label for="capacidade_produtiva_anual"
-              >Capacidade produtiva anual (KG)</label
+              >Capacidade produtiva anual (L)</label
             >
             <input
               type="number"
@@ -194,17 +201,39 @@
             />
           </div>
           <div class="form-group">
-            <label for="producao_anual"
-              >Quantidade de pimenta produzido anualmente (KG)</label
-            >
+            <label for="tipo_embalagem">Tipo de embalagem</label>
             <input
-              type="number"
-              id="producao_anual"
-              name="producao_anual"
+              type="text"
+              id="tipo_embalagem"
+              name="tipo_embalagem"
               maxlength="120"
             />
           </div>
-
+          <div class="form-group">
+            <label for="valor_comercial">Valor comercial (R$)</label>
+            <input
+              type="text"
+              id="valor_comercial"
+              name="valor_comercial"
+              maxlength="120"
+            />
+          </div>
+          <div class="flex-row">
+            <input
+              type="checkbox"
+              id="possui_selo_qualidade"
+              name="possui_selo_qualidade"
+            />
+            <label for="possui_selo_qualidade">Possui selo de qualidade</label>
+          </div>
+          <div class="flex-row">
+            <input
+              type="checkbox"
+              id="produto_possui_ig"
+              name="produto_possui_ig"
+            />
+            <label for="produto_possui_ig">O produto tem IG?</label>
+          </div>
           <div class="form-group">
             <label for="quantidade_amostras">Quantidade de amostras</label>
             <input
@@ -215,13 +244,13 @@
             />
           </div>
           <div class="form-group">
-            <label for="quantidade_gramas_embalagem"
-              >Quantidade em gramas por embalagem</label
+            <label for="quantidade_ml_embalagem"
+              >Quantidade em mililitros por embalagem</label
             >
             <input
               type="text"
-              id="quantidade_gramas_embalagem"
-              name="quantidade_gramas_embalagem"
+              id="quantidade_ml_embalagem"
+              name="quantidade_ml_embalagem"
               maxlength="120"
             />
           </div>
@@ -245,14 +274,21 @@
               />
             </div>
           </div>
+          <div class="form-group">
+            <label for="laudo_fisico_quimico" style="margin-bottom: 20px"
+              >Laudo físico‑químico da(s) amostra(s) (PDF/IMG)</label
+            >
+            <input
+              type="file"
+              id="laudo_fisico_quimico"
+              name="laudo_fisico_quimico"
+              accept=".pdf,.jpg,.jpeg,.png"
+            />
+            <small>Max: 100mb</small>
+          </div>
           <div class="flex-row">
             <div class="form-group">
-              <label for="observacoes"
-                >Outras informações relevantes (de acordo com a categoria da
-                inscrição de seu produto, informe quais ingredientes são
-                adicionados à base de pimenta para caracterizá-lo como
-                “agridoce” ou como “salgado”):</label
-              >
+              <label for="observacoes">Outras informações relevantes:</label>
               <textarea id="observacoes" name="observacoes"></textarea>
             </div>
           </div>
@@ -260,7 +296,7 @@
         <div class="form-group">
           <label for="fonte_informacao"
             >Como você recebeu informações sobre o PRÊMIO CNA BRASIL ARTESANAL
-            2025 – MOLHOS DE PIMENTAS?</label
+            2025 – AZEITE?</label
           >
           <select id="fonte_informacao" name="fonte_informacao">
             <option value="" selected>Selecionar</option>
@@ -316,12 +352,8 @@
             required
           >
             <option value="" selected>Selecionar</option>
-            <option value="molho-pimenta-agridoce">
-              MOLHO DE PIMENTA AGRIDOCE
-            </option>
-            <option value="molho-pimenta-salgado">
-              MOLHO DE PIMENTA PREDOMINANTEMENTE SALGADO
-            </option>
+            <option value="azeite-monivarietal">AZEITE MONOVARIETAL</option>
+            <option value="azeite-blend">AZEITE BLEND</option>
           </select>
         </div>
         <div class="form-group">
@@ -340,7 +372,7 @@
 
         <div class="form-group">
           <label for="capacidade_produtiva_anual"
-            >Capacidade produtiva anual (KG)</label
+            >Capacidade produtiva anual (L)</label
           >
           <input
             type="number"
@@ -350,15 +382,39 @@
           />
         </div>
         <div class="form-group">
-          <label for="producao_anual"
-            >Quantidade de pimenta produzido anualmente (KG)</label
-          >
+          <label for="tipo_embalagem">Tipo de embalagem</label>
           <input
-            type="number"
-            id="producao_anual"
-            name="producao_anual"
+            type="text"
+            id="tipo_embalagem"
+            name="tipo_embalagem"
             maxlength="120"
           />
+        </div>
+        <div class="form-group">
+          <label for="valor_comercial">Valor comercial (R$)</label>
+          <input
+            type="text"
+            id="valor_comercial"
+            name="valor_comercial"
+            maxlength="120"
+          />
+        </div>
+        <div class="flex-row">
+          <input
+            type="checkbox"
+            id="possui_selo_qualidade"
+            name="possui_selo_qualidade"
+          />
+          <label for="possui_selo_qualidade">Possui selo de qualidade</label>
+        </div>
+
+        <div class="flex-row">
+          <input
+            type="checkbox"
+            id="produto_possui_ig"
+            name="produto_possui_ig"
+          />
+          <label for="produto_possui_ig">O produto tem IG?</label>
         </div>
 
         <div class="form-group">
@@ -371,13 +427,13 @@
           />
         </div>
         <div class="form-group">
-          <label for="quantidade_gramas_embalagem"
-            >Quantidade em gramas por embalagem</label
+          <label for="quantidade_ml_embalagem"
+            >Quantidade em mililitros por embalagem</label
           >
           <input
             type="text"
-            id="quantidade_gramas_embalagem"
-            name="quantidade_gramas_embalagem"
+            id="quantidade_ml_embalagem"
+            name="quantidade_ml_embalagem"
             maxlength="120"
           />
         </div>
@@ -398,16 +454,10 @@
             <input type="date" id="validade_amostra" name="validade_amostra" />
           </div>
         </div>
-         <div class="flex-row">
-            <div class="form-group">
-              <label for="observacoes"
-                >Outras informações relevantes (de acordo com a categoria da
-                inscrição de seu produto, informe quais ingredientes são
-                adicionados à base de pimenta para caracterizá-lo como
-                “agridoce” ou como “salgado”):</label
-              >
-              <textarea id="observacoes" name="observacoes"></textarea>
-            </div>
+        <div class="flex-row">
+          <div class="form-group">
+            <label for="observacoes">Outras informações relevantes:</label>
+            <textarea id="observacoes" name="observacoes"></textarea>
           </div>
         </div>
         <div class="form-group">

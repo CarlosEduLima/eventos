@@ -100,7 +100,7 @@ async function checkCpfCnpj() {
   if (!cpfCnpj) return;
 
   try {
-    const response = await fetch(`/check-cpf-cnpj?cpf_cnpj=${cpfCnpj}`);
+    const response = await fetch(`/azeite/check-cpf-cnpj?cpf_cnpj=${cpfCnpj}`);
     const { data } = await response.json();
     if (data) {
       if (!data.confirmacao) {
@@ -168,16 +168,17 @@ document.getElementById("inscricaoForm").addEventListener("submit", function (ev
   
   var form = this;
   const capacidadeProdutivaAnual = form.querySelector("#capacidade_produtiva_anual");
-  const producaoAnual = form.querySelector("#producao_anual");
+  const valorComercial = form.querySelector("#valor_comercial");
 
   const formData = new FormData(form);
 
   if (capacidadeProdutivaAnual.value) {
     formData.set("capacidade_produtiva_anual", `${capacidadeProdutivaAnual.value}KG`);
   }
-  if (producaoAnual.value) {
-    formData.set("producao_anual", `${producaoAnual.value}KG`);
+  if (valorComercial.value) {
+    formData.set("valor_comercial", `R$${valorComercial.value}`);
   }
+  console.log('formData', Array.from(formData.entries()));
 
   fetch(form.action, {
     method: form.method,
@@ -187,13 +188,14 @@ document.getElementById("inscricaoForm").addEventListener("submit", function (ev
       console.log('res', response);
       if (response.status === 200) {
         Swal.fire(swalMessages.success).then(function () {
-          location.reload();
+          //location.reload();
         });
       }else {
         Swal.fire(swalMessages.error);
       }
     })
     .catch(function (error) {
+      console.log('error', error);
       console.log(error);
       Swal.fire(swalMessages.error);
     });
@@ -204,15 +206,15 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
   
   var form = this;
   const capacidadeProdutivaAnual = form.querySelector("#capacidade_produtiva_anual");
-  const producaoAnual = form.querySelector("#producao_anual");
+  const valorComercial = form.querySelector("#valor_comercial");
 
   const formData = new FormData(form);
 
   if (capacidadeProdutivaAnual.value) {
     formData.set("capacidade_produtiva_anual", `${capacidadeProdutivaAnual.value}KG`);
   }
-  if (producaoAnual.value) {
-    formData.set("producao_anual", `${producaoAnual.value}KG`);
+   if (valorComercial.value) {
+    formData.set("valor_comercial", `R$${valorComercial.value}`);
   }
 
   fetch(form.action, {
@@ -228,6 +230,7 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
           location.reload();
         });
       } else {
+
         Swal.fire(swalMessages.error);
       }
     })
