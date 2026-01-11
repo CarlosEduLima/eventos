@@ -129,6 +129,20 @@
           </div>
           <div class="flex-row">
             <div class="form-group">
+              <label for=""
+                >Local e nº do alvará sanitário da agroindústria onde o azeite
+                foi processado</label
+              >
+              <input
+                type="text"
+                id="nome_agroindustria"
+                name="nome_agroindustria"
+                maxlength="120"
+              />
+            </div>
+          </div>
+          <div class="flex-row">
+            <div class="form-group">
               <label for="nome_agroindustria">Nome da Agroindústria</label>
               <input
                 type="text"
@@ -157,7 +171,7 @@
                 id="possui_premiacao"
                 name="possui_premiacao"
               />
-              <label for="possui_premiacao">Possui premiação</label>
+              <label for="possui_premiacao">Possui alguma premiação</label>
             </div>
           </div>
         </div>
@@ -210,7 +224,7 @@
             />
           </div>
           <div class="form-group">
-            <label for="valor_comercial">Valor comercial (R$)</label>
+            <label for="valor_comercial">Valor comercialização (R$)</label>
             <input
               type="text"
               id="valor_comercial"
@@ -224,7 +238,7 @@
               id="possui_selo_qualidade"
               name="possui_selo_qualidade"
             />
-            <label for="possui_selo_qualidade">Possui selo de qualidade</label>
+            <label for="possui_selo_qualidade">Possui selo de qualidade?</label>
           </div>
           <div class="flex-row">
             <input
@@ -288,10 +302,17 @@
           </div>
           <div class="flex-row">
             <div class="form-group">
-              <label for="observacoes">Outras informações relevantes:</label>
+              <label for="observacoes">Informações adicionais:</label>
               <textarea id="observacoes" name="observacoes"></textarea>
             </div>
           </div>
+        </div>
+        <div class="flex-row">
+          <input type="checkbox" id="consentimento" name="consentimento" />
+          <label for="consentimento"
+            >Consentimento em receber notificações/informativos/pesquisas do
+            Sistema CNA/Senar:
+          </label>
         </div>
         <div class="form-group">
           <label for="fonte_informacao"
