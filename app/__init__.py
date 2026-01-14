@@ -8,6 +8,7 @@ load_dotenv(os.path.join(BASE_DIR, "..", ".env"))
 from .extensions import db, mail, migrate
 from .config import Config
 from .concursos.azeite import azeite_bp
+from .concursos.cachaca import cachaca_bp
 from .core import core_bp
 
 
@@ -22,7 +23,7 @@ def create_app():
     app.register_blueprint(core_bp)
     # Registra os concursos
     app.register_blueprint(azeite_bp, url_prefix="/azeite")
-
+    app.register_blueprint(cachaca_bp, url_prefix="/cachaca")
     # Opcional: criar tabelas automaticamente em DEV
     if os.getenv("FLASK_ENV") == "development":
         with app.app_context():

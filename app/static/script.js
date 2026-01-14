@@ -238,3 +238,13 @@ document.getElementById("categoriaForm").addEventListener("submit", function (ev
       Swal.fire(swalMessages.error);
     });
 });
+
+document.querySelectorAll('input[name="compra_materia_prima"]').forEach(r => {
+  r.addEventListener('change', e => {
+    const show = e.target.value === 'true';
+    const div = document.getElementById('materias-container');
+    const input = document.getElementById('materias_primas_compradas');
+    if (show) { div.style.display = 'block'; input.setAttribute('required','required'); }
+    else { div.style.display = 'none'; input.removeAttribute('required'); input.value = ''; }
+  });
+});
